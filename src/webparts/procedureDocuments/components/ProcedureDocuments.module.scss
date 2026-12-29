@@ -1,0 +1,836 @@
+@use '../../../utilities/styles/portalTheme' as portal;
+
+// Category colour themes: [icon/badge background, foreground]. Keys match CategoryColorTheme.
+$category-themes: (
+  'brand': (linear-gradient(135deg, #ececec, #e0e0e0), portal.$brand-primary),
+  'neutral': (#f1f1f3, portal.$brand-primary-dark),
+  'green': (#ecfdf5, #059669),
+  'amber': (#fef3c7, #b45309),
+  'rose': (#fee2e2, #dc2626),
+  'blue': (#e8f1fb, #2b6cb0),
+  'purple': (#f3e8ff, #7e22ce),
+  'teal': (#e6fffa, #0f766e)
+);
+
+// File type tones: [background, foreground].
+$file-tones: (
+  'pdf': (#fdecea, #e2231a),
+  'word': (#e8f1fb, #2b6cb0),
+  'excel': (#e7f6ec, #1d7044),
+  'powerpoint': (#fdf0e8, #c2410c),
+  'image': (#f3e8ff, #7e22ce),
+  'generic': (#f1f1f3, #64748b)
+);
+
+// Shared base for the root and for the drawer (which is rendered in a portal on <body>).
+%portalTypography {
+  box-sizing: border-box;
+  font-family: portal.$font-family-base;
+  font-size: 14px;
+  color: #2d3748;
+
+  *, *::before, *::after { box-sizing: border-box; }
+  button { font-family: inherit; }
+  :focus-visible { outline: 2px solid portal.$brand-primary; outline-offset: 2px; }
+}
+
+.procedureDocuments {
+  @extend %portalTypography;
+  container-type: inline-size;
+  container-name: procedureLibrary;
+  width: 100%;
+
+  // =================== Title bar ===================
+  .titleBar {
+    @include portal.card-surface;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: portal.$brand-gradient;
+    }
+  }
+
+  .titleBarMain { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; }
+  .titleBarText { flex: 1; min-width: 0; text-align: right; }
+
+  .titleBarIcon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: portal.$surface-icon-neutral;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    i { color: portal.$brand-primary; font-size: 24px; }
+  }
+
+  .titleBarHeading { font-size: 24px; font-weight: 800; color: portal.$text-ink; line-height: 1.2; margin: 0; text-align: right; }
+  .titleBarSubtitle { font-size: 13.5px; color: portal.$text-muted; margin: 3px 0 0; text-align: right; }
+
+  // =================== Category bar ===================
+  .categoryBar { position: relative; margin-bottom: 18px; }
+
+  .categoryScroller {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding: 4px 2px; // room for the focus/active ring
+    margin: -4px -2px;
+
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .categoryTile {
+    position: relative;
+    overflow: hidden;
+    flex: 1 0 180px;
+    min-height: 68px;
+    scroll-snap-align: start;
+    background: #fff;
+    border: 1.5px solid portal.$border-line;
+    border-radius: portal.$radius-tile;
+    padding: 12px 16px;
+    padding-inline-start: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: start;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    // Coloured accent edge on the reading-start side (right in RTL).
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--tile-accent, #{portal.$brand-primary});
+      opacity: 0.85;
+    }
+
+    &:hover { border-color: portal.$surface-soft-line; box-shadow: 0 4px 14px rgba(226, 35, 26, 0.10); }
+  }
+
+  .categoryTileActive {
+    border-color: portal.$brand-primary;
+    background: #fffafa;
+    box-shadow: portal.$focus-ring;
+  }
+
+  .categoryTileIcon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    i { font-size: 18px; }
+  }
+
+  .categoryTileText { flex: 1; min-width: 0; }
+  .categoryTileName { display: block; font-size: 14px; font-weight: 700; color: portal.$text-ink; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .categoryTileDescription { display: block; font-size: 11.5px; color: portal.$text-subtle; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .categoryTileCount {
+    flex-shrink: 0;
+    min-width: 36px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: portal.$radius-pill;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .categoryTileActive::before { opacity: 1; width: 5px; }
+
+
+  .categoryScrollButton {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid portal.$border-line;
+    background: #fff;
+    color: portal.$brand-primary;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover { background: portal.$surface-soft; border-color: portal.$surface-soft-line; }
+  }
+
+  .categoryScrollButtonStart { inset-inline-start: -10px; }
+  .categoryScrollButtonEnd { inset-inline-end: -10px; }
+
+  // =================== Layout ===================
+  .libraryLayout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+    align-items: start;
+  }
+
+  .libraryLayoutWithoutSidebar { grid-template-columns: minmax(0, 1fr); }
+
+  // =================== Filter sidebar ===================
+  .filterSidebar {
+    @include portal.card-surface;
+    padding: 18px 20px;
+    position: sticky;
+    top: 16px;
+  }
+
+  .filterSidebarHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+
+  .filterSidebarTitle {
+    font-size: 15px;
+    font-weight: 700;
+    color: portal.$text-ink;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+
+    i { color: portal.$brand-primary; font-size: 14px; }
+  }
+
+  .clearFiltersButton {
+    font-size: 12px;
+    color: portal.$brand-primary-dark;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  .filterGroup {
+    padding: 14px 0;
+    border-bottom: 1px solid #f3f4f6;
+    border-inline: none;
+    border-top: none;
+    margin: 0;
+    min-width: 0;
+
+    &:last-child { border-bottom: none; padding-bottom: 2px; }
+  }
+
+  .filterGroupLabel { font-size: 12.5px; font-weight: 700; color: portal.$text-body; margin-bottom: 9px; padding: 0; }
+
+  .checkboxOption {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 0;
+    cursor: pointer;
+    font-size: 13px;
+    color: portal.$text-body;
+
+    input { accent-color: portal.$brand-primary; width: 15px; height: 15px; cursor: pointer; margin: 0; }
+  }
+
+  .checkboxOptionCount { margin-inline-start: auto; font-size: 11.5px; color: #b0b0b0; }
+
+  .myAudienceToggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    background: portal.$surface-soft;
+    border: 1.5px solid portal.$surface-soft-line;
+    cursor: pointer;
+
+    input { accent-color: portal.$brand-primary; width: 16px; height: 16px; margin: 0; flex-shrink: 0; }
+  }
+
+  .myAudienceToggleLabel { font-size: 13px; color: portal.$brand-primary; display: block; font-weight: 700; }
+  .myAudienceToggleDescription { font-size: 11.5px; color: #9b6a66; }
+
+  .portalSelect { @include portal.portal-select; }
+
+  .filterDropdown { position: relative; }
+
+  .filterDropdownTrigger {
+    @include portal.portal-select;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: start;
+
+    &:focus-visible { border-color: portal.$brand-primary; box-shadow: portal.$focus-ring; outline: none; }
+    i { font-size: 11px; transition: transform 0.15s; }
+  }
+
+  .filterDropdownChevronOpen { transform: rotate(180deg); }
+
+  .filterDropdownMenu {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    inset-inline: 0;
+    overflow: hidden;
+    border: 1.5px solid portal.$border-input;
+    border-radius: portal.$radius-input;
+    background: #fff;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+  }
+
+  .filterDropdownMenu button {
+    width: 100%;
+    padding: 8px 12px;
+    border: 0;
+    background: #fff;
+    color: portal.$text-body;
+    font: inherit;
+    font-size: 13px;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover, &:focus-visible { background: portal.$surface-soft; color: portal.$brand-primary; outline: none; }
+  }
+
+  .filterDropdownMenu .filterDropdownOptionSelected { background: #fef2f2; color: portal.$brand-primary; font-weight: 700; }
+
+  // =================== Results card ===================
+  .resultsCard { @include portal.card-surface; overflow: hidden; min-width: 0; }
+
+  .resultsToolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f3f4f6;
+    background: portal.$surface-toolbar;
+  }
+
+  .searchField {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid portal.$border-input;
+    border-radius: portal.$radius-input;
+    padding: 9px 12px;
+    gap: 8px;
+    background: #fff;
+    flex: 1 1 260px;
+    max-width: 440px;
+
+    &:focus-within { border-color: portal.$surface-soft-line; box-shadow: portal.$focus-ring; }
+
+    > i { color: #b0b0b0; font-size: 13px; }
+
+    input {
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: #374151;
+      flex: 1;
+      min-width: 0;
+      text-align: start;
+      background: transparent;
+
+      &::-webkit-search-cancel-button { appearance: none; }
+    }
+  }
+
+  .clearSearchButton { @include portal.icon-button; width: 22px; height: 22px; font-size: 11px; }
+
+  .resultsCount { font-size: 13px; color: portal.$text-muted; white-space: nowrap; b { color: portal.$text-ink; } }
+  .toolbarSpacer { flex: 1; }
+
+  .sortControl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: portal.$text-faint;
+    white-space: nowrap;
+
+    .portalSelect { width: auto; background: #fff; padding: 8px 12px; }
+  }
+
+  .activeChips { display: flex; flex-wrap: wrap; gap: 7px; padding: 12px 20px 0; }
+
+  .activeChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: portal.$brand-primary;
+    background: portal.$surface-soft;
+    border: 1px solid portal.$surface-soft-line;
+    border-radius: portal.$radius-pill;
+    padding: 3px 10px;
+
+    button { border: none; background: none; color: portal.$brand-primary; cursor: pointer; font-size: 11px; padding: 0; }
+  }
+
+  // =================== Table ===================
+  .tableScroller { width: 100%; overflow-x: auto; }
+
+  .documentsTable { width: 100%; border-collapse: collapse; }
+
+  .documentsTable th {
+    font-size: 11.5px;
+    color: portal.$text-subtle;
+    font-weight: 600;
+    text-align: start;
+    padding: 12px;
+    border-bottom: 1.5px solid #f1f5f9;
+    white-space: nowrap;
+  }
+
+  .documentsTable th:first-child, .documentsTable td:first-child { padding-inline-start: 20px; }
+
+  .documentsTable td {
+    font-size: 13px;
+    color: portal.$text-body;
+    padding: 12px;
+    border-bottom: 1px solid #f6f7f9;
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  .documentRow {
+    cursor: pointer;
+    transition: background 0.12s;
+
+    &:hover td { background: #fafbff; }
+  }
+
+  .documentRowSelected td { background: #fff6f5; }
+
+  .documentName { display: flex; align-items: center; gap: 11px; }
+  .documentNameText { min-width: 0; }
+  .documentTitle { font-weight: 700; color: portal.$text-ink; font-size: 13.5px; }
+
+  .newBadge {
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    background: portal.$brand-primary;
+    border-radius: portal.$radius-pill;
+    padding: 1px 7px;
+    margin-inline-start: 6px;
+    vertical-align: middle;
+  }
+
+  .documentSubtitle { font-size: 11.5px; color: portal.$text-subtle; }
+  .documentSubtitleFull { display: none; }
+
+  .rowActions { display: flex; gap: 4px; justify-content: flex-end; }
+  .iconButton { @include portal.icon-button; }
+
+  .dateCell { white-space: nowrap; color: #64748b; }
+
+  .emptyState {
+    padding: 50px 20px;
+    text-align: center;
+    color: portal.$text-muted;
+
+    i { font-size: 34px; color: #e3e3e3; margin-bottom: 12px; display: block; }
+    b { display: block; color: portal.$text-ink; font-size: 15px; margin-bottom: 4px; }
+  }
+
+  // =================== Pagination ===================
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 13px 20px;
+    border-top: 1px solid #f3f4f6;
+    font-size: 12.5px;
+    color: portal.$text-faint;
+  }
+
+  .pageButtons { display: flex; gap: 5px; flex-wrap: wrap; }
+
+  .pageButton {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1.5px solid #ececec;
+    background: #fff;
+    color: #64748b;
+    cursor: pointer;
+    font-size: 12.5px;
+
+    &:disabled { opacity: 0.4; cursor: default; }
+  }
+
+  .pageButtonActive { background: portal.$brand-primary; border-color: portal.$brand-primary; color: #fff; font-weight: 700; }
+  .pageGap { min-width: 20px; display: flex; align-items: center; justify-content: center; }
+
+  // =================== Status placeholders ===================
+  .statusCard {
+    @include portal.card-surface;
+    padding: 46px 24px;
+    text-align: center;
+    color: portal.$text-muted;
+
+    i { font-size: 34px; color: portal.$brand-primary; margin-bottom: 12px; display: block; }
+    b { display: block; color: portal.$text-ink; font-size: 16px; margin-bottom: 6px; }
+  }
+
+  .statusSpinner { animation: rotateSpinner 0.9s linear infinite; }
+  .primaryButton { @include portal.primary-pill-button; margin-top: 16px; }
+
+  // =================== Responsive (container based) ===================
+  @container procedureLibrary (max-width: 1100px) {
+    .hideOnSmallScreens { display: none; }
+  }
+
+  // The category filters are a grid on the compact desktop/tablet layout.
+  // Keeping them in the horizontal scroller at this width leaves the last
+  // filters partially visible and makes them unnecessarily hard to discover.
+  @container procedureLibrary (max-width: 1024px) {
+    .categoryScroller {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      overflow: visible;
+    }
+
+    .categoryTile {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+
+  @container procedureLibrary (max-width: 900px) {
+    .libraryLayout { grid-template-columns: minmax(0, 1fr); }
+    .filterSidebar { position: static; }
+    .titleBar { padding: 18px 20px; }
+  }
+
+  // On tablets, keep each document name compact while the browser tooltip
+  // exposes the complete subtitle on hover. File names stay fully visible;
+  // the table's existing horizontal scroller handles any extra width.
+  @container procedureLibrary (min-width: 769px) and (max-width: 1024px) {
+    .documentNameText { flex: 0 0 auto; min-width: 0; }
+    .documentTitle {
+      display: block;
+      white-space: nowrap;
+      overflow: visible;
+      text-overflow: clip;
+    }
+    .documentSubtitle {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  // Preserve the full category title and description on compact layouts.
+  @container procedureLibrary (max-width: 768px) {
+    .categoryTileName,
+    .categoryTileDescription {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
+    }
+
+    // Preserve natural column widths so additional configured metadata columns
+    // remain horizontally scrollable instead of overlapping one another.
+    .documentNameText { min-width: 0; }
+    .documentTitle,
+    .documentSubtitle { overflow-wrap: anywhere; }
+    .documentSubtitleTruncated { display: none; }
+    .documentSubtitleFull {
+      display: block;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+    }
+  }
+
+  @container procedureLibrary (max-width: 768px) {
+    .titleBarHeading { font-size: 20px; }
+    .titleBarIcon { width: 44px; height: 44px; i { font-size: 20px; } }
+    .categoryScroller { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .searchField { max-width: none; flex-basis: 100%; }
+    .toolbarSpacer { display: none; }
+
+    // The filename cell is full width in the mobile card layout. Let its text
+    // use that space instead of shrinking beside the file-type icon.
+    .documentNameText { flex: 1; min-width: 0; }
+    .documentTitle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    // Rows become stacked cards; each cell shows its column name.
+    .documentsTable thead { display: none; }
+    .documentsTable, .documentsTable tbody, .documentsTable tr, .documentsTable td { display: block; width: 100%; }
+    .documentRow { border-bottom: 1px solid #f1f5f9; padding: 10px 0; }
+    .documentsTable td { border-bottom: none; padding: 5px 16px; }
+    .documentsTable td:first-child { padding-inline-start: 16px; }
+    .documentsTable td[data-column-label]::before {
+      content: attr(data-column-label);
+      display: block;
+      font-size: 11px;
+      color: portal.$text-subtle;
+      margin-bottom: 2px;
+    }
+    .rowActions { justify-content: flex-start; }
+    .hideOnSmallScreens { display: block; }
+  }
+
+  @container procedureLibrary (max-width: 600px) {
+    .categoryTileName { font-size: 13px; }
+  }
+
+  @container procedureLibrary (max-width: 540px) {
+    .categoryScroller { grid-template-columns: minmax(0, 1fr); }
+    .documentName { align-items: flex-start; }
+    .documentTitle {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+// =================== Values shared by table and drawer ===================
+.fileIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+@each $tone-name, $tone-colors in $file-tones {
+  .fileTone_#{$tone-name} { background: nth($tone-colors, 1); color: nth($tone-colors, 2); }
+}
+
+@each $theme-name, $theme-colors in $category-themes {
+  .theme_#{$theme-name} { background: nth($theme-colors, 1); color: nth($theme-colors, 2); }
+  .tileAccent_#{$theme-name} { --tile-accent: #{nth($theme-colors, 2)}; }
+}
+
+.categoryBadge { font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: portal.$radius-pill; white-space: nowrap; display: inline-block; }
+.tagList { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { font-size: 11px; background: portal.$surface-page; color: #64748b; border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+.versionText { font-family: monospace; font-size: 12px; color: #64748b; white-space: nowrap; }
+.personList { display: flex; flex-wrap: wrap; gap: 8px; }
+.person { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+
+.personInitials {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ededed;
+  color: #555;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.valueLink { color: portal.$brand-primary-dark; text-decoration: none; &:hover { text-decoration: underline; } }
+
+// =================== Drawer (portal) ===================
+.drawerLayer { @extend %portalTypography; }
+
+.drawerOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 35, 35, 0.35);
+  z-index: 1000000;
+  animation: fadeIn 0.2s ease;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: 440px;
+  max-width: 92vw;
+  background: #fff;
+  z-index: 1000001;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-direction: column;
+  animation: slideInFromInlineEnd 0.25s ease;
+
+  &[dir='ltr'] { animation-name: slideInFromInlineEndLtr; box-shadow: 8px 0 30px rgba(0, 0, 0, 0.14); }
+}
+
+.drawerFocusZone { display: flex; flex-direction: column; height: 100%; }
+
+.drawerHeader { padding: 22px 24px 18px; border-bottom: 1px solid #f3f4f6; background: portal.$surface-toolbar; position: relative; }
+.drawerCloseButton { @include portal.icon-button; position: absolute; top: 14px; inset-inline-end: 14px; }
+.drawerFile { display: flex; gap: 13px; align-items: flex-start; padding-inline-end: 30px; }
+.drawerFileIcon { width: 46px; height: 46px; font-size: 20px; border-radius: 12px; }
+.drawerTitle { font-size: 18px; font-weight: 800; color: portal.$text-ink; line-height: 1.3; margin: 0 0 6px; }
+.drawerBody { padding: 20px 24px; overflow-y: auto; flex: 1; }
+.drawerDescription { font-size: 13.5px; color: portal.$text-body; line-height: 1.7; margin: 0 0 20px; }
+
+.drawerSectionHeading {
+  font-size: 13px;
+  font-weight: 700;
+  color: portal.$text-ink;
+  margin: 18px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  i { color: portal.$brand-primary; font-size: 13px; }
+}
+
+.metadataGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #f1f1f3;
+  border: 1px solid #f1f1f3;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0;
+
+  > div { background: #fff; padding: 10px 13px; min-width: 0; }
+  dt { font-size: 11px; color: portal.$text-subtle; margin-bottom: 2px; }
+  dd { font-size: 13px; color: portal.$text-ink; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+}
+
+.metadataWide { grid-column: 1 / -1; }
+
+.versionHistory { list-style: none; margin: 0; padding: 0; }
+
+.versionHistoryEntry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f6f7f9;
+  font-size: 12.5px;
+  color: #64748b;
+
+  &:last-child { border-bottom: none; }
+}
+
+.versionHistoryLabel { min-width: 40px; color: portal.$text-ink; font-weight: 700; font-family: monospace; }
+.currentVersionBadge { font-size: 10px; font-weight: 700; color: #059669; background: #ecfdf5; border-radius: portal.$radius-pill; padding: 1px 7px; margin-inline-start: 6px; }
+
+.permissionNote {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #f7f7f8;
+  border-radius: 11px;
+  padding: 11px 13px;
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 8px;
+
+  i { color: portal.$text-faint; margin-top: 3px; }
+}
+
+.drawerLoading { font-size: 12.5px; color: portal.$text-faint; display: flex; gap: 8px; align-items: center; }
+.drawerFooter { padding: 16px 24px; border-top: 1px solid #f3f4f6; display: flex; gap: 10px; }
+.drawerPrimaryButton { @include portal.primary-pill-button; flex: 1; justify-content: center; }
+.drawerSecondaryButton { @include portal.ghost-pill-button; }
+
+// =================== Toast ===================
+.toast {
+  @extend %portalTypography;
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: portal.$brand-navy;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: portal.$radius-pill;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 1000002;
+
+  i { color: #4ade80; }
+}
+
+.toastVisible { opacity: 1; transform: translate(-50%, 0); }
+
+// =================== Animations ===================
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideInFromInlineEnd { from { transform: translateX(-105%); } to { transform: translateX(0); } }
+@keyframes slideInFromInlineEndLtr { from { transform: translateX(105%); } to { transform: translateX(0); } }
+@keyframes rotateSpinner { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .procedureDocuments *, .drawer, .drawerOverlay, .toast { transition: none !important; animation: none !important; }
+}
+
+div[data-automation-id="CanvasZone-SectionContainer"]{
+    max-width:95%!important
+}
+div[id*="vpc_WebPart.PageTitle.internal"]{display:none};
+
+
+:global{
+ #spPageCanvasContent {
+    & .SPCanvas {
+        & .SPCanvas-canvas {
+            & .CanvasComponent {
+                div[data-automation-id="CanvasZone"] {
+                    max-width: none !important;
+                }
+            }
+        }
+    }
+}
+
+div[role="progressbar"]{
+    display: none !important;
+}
+}

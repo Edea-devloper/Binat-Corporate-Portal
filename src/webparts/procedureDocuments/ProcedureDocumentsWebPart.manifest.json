@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "50becf24-e35b-4451-bae1-9eb8e0d0c85d",
+  "alias": "ProcedureDocumentsWebPart",
+  "componentType": "WebPart",
+
+  // The "*" signifies that the version should be taken from the package.json
+  "version": "*",
+  "manifestVersion": 2,
+
+  // Editors only pick a library and columns; no custom script is involved.
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "SharePointFullPage", "TeamsTab"],
+  "supportsThemeVariants": true,
+  "supportsFullBleed": true,
+
+  "preconfiguredEntries": [{
+    "groupId": "5c03119e-3074-46fd-976b-c60198311f70", // Advanced
+    "group": { "default": "Advanced" },
+    "title": { "default": "Procedure Documents" },
+    "description": { "default": "Policies & procedures library with configurable library, columns, category tiles and filters." },
+    "officeFabricIconFontName": "DocumentSet",
+    "properties": {
+      "showTitleBar": true,
+      "title": "ספריית נהלים",
+      "subtitle": "כל נהלי החברה במקום אחד, בגרסה העדכנית. סננו לפי סוג, מחלקה או תפקיד.",
+      "titleIconClass": "fa-regular fa-folder-open",
+      "textDirection": "rtl",
+      "libraryId": "",
+      "titleFieldInternalName": "Title",
+      "descriptionFieldInternalName": "",
+      "cacheDurationMinutes": 5,
+      "showCategoryBar": true,
+      "categoryFieldInternalName": "",
+      "showAllCategoriesTile": true,
+      "categoryFilters": [],
+      "displayColumns": [],
+      "pageSize": 10,
+      "defaultSortOption": "modifiedDescending",
+      "newBadgeDays": 14,
+      "showFilterPanel": true,
+      "sidebarFilters": [],
+      "showModifiedDateFilter": true,
+      "audienceFieldInternalName": "",
+      "universalAudienceValues": "כלל העובדים",
+      "maxVersionHistoryEntries": 5
+    }
+  }]
+}

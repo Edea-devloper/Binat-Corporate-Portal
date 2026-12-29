@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+    <CustomAction
+        Title="BinatCorporateNavigations"
+        Location="ClientSideExtension.ApplicationCustomizer"
+        ClientSideComponentId="db6102d5-927f-4e3c-a6fa-907c9304de2e"
+        ClientSideComponentProperties="{&quot;testMessage&quot;:&quot;Test message&quot;}">
+    </CustomAction>
+</Elements>

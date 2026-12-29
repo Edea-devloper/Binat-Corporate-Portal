@@ -1,0 +1,195 @@
+.bdayCard {
+  background: linear-gradient(160deg, #f7f7f8 0%, #f7f7f8 100%);
+  border-radius: 16px;
+  border: 1.5px solid #e3e3e3;
+  padding: 20px 0;
+  box-shadow: 0 2px 8px rgba(226, 35, 26, 0.06);
+  direction: rtl;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  height: 350px;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.bdayHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #e2231a;
+  margin-bottom: 6px;
+  justify-content: flex-start;
+  direction: rtl;
+  padding: 0 22px;
+}
+
+.bdaySub {
+  font-size: 11.5px;
+  color: #b0b0b0;
+  text-align: right;
+  margin-bottom: 14px;
+  padding: 0 22px;
+}
+
+.bdayItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 67px;
+  border-bottom: 1px solid #ededed;
+  flex-direction: row-reverse;
+  box-sizing: border-box;
+  padding: 0 22px;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.bdayAv {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e3e3e3;
+  flex-shrink: 0;
+}
+
+.bdayInfo {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bdayName {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink, #323130);
+  height: 20px;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bdayDept {
+  font-size: 11.5px;
+  color: #b0b0b0;
+  height: 18px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bdayDate {
+  text-align: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+}
+
+.bdayD {
+  font-size: 18px;
+  font-weight: 700;
+  color: #e2231a;
+  line-height: 1;
+  text-align: center;
+}
+
+.bdayM {
+  font-size: 10px;
+  color: #e2231a;
+  text-align: center;
+  margin-top: 2px;
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #64748b;
+  font-size: 14px;
+  padding: 20px 22px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.scrollContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding-left: 0;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #e3e3e3;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #ccc;
+  }
+}
+
+@media (max-width: 1440px) {
+  :global {
+
+    div[data-automation-id="CanvasZone-SectionContainer"],
+    div[data-automation-id="CanvasSection"] {
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .bdayCard {
+    height: auto !important;
+  }
+
+  .scrollContainer {
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+
+  .bdayItem {
+    height: auto !important;
+    padding: 12px 5px;
+  }
+
+  .bdayName {
+    white-space: normal !important;
+    height: auto !important;
+    line-height: normal !important;
+    text-overflow: clip;
+    word-break: break-word;
+  }
+
+  .bdayDept {
+    white-space: normal !important;
+    height: auto !important;
+    line-height: normal !important;
+    text-overflow: clip;
+    word-break: break-word;
+  }
+}

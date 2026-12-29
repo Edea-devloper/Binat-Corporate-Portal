@@ -1,0 +1,138 @@
+// =============================================================================
+//  Binat corporate portal — shared design tokens and mixins.
+//  Values mirror the portal mockups and the colours already hard-coded across the
+//  existing web parts (Phonebook, Quick Links, ...). New web parts should import
+//  this partial instead of re-declaring the brand palette.
+//
+//  Usage:  @use '../../../utilities/styles/portalTheme' as portal;
+// =============================================================================
+
+// ---- Brand palette ---------------------------------------------------------
+$brand-primary: #e2231a;
+$brand-primary-dark: #c41a12;
+$brand-primary-light: #f0463b;
+$brand-navy: #232323;
+$brand-gradient: linear-gradient(135deg, #e2231a 0%, #c41a12 55%, #f0463b 100%);
+
+// ---- Neutrals --------------------------------------------------------------
+$text-ink: #1e293b;
+$text-body: #475569;
+$text-muted: #6b7280;
+$text-subtle: #9ca3af;
+$text-faint: #94a3b8;
+$border-line: #e8e8e8;
+$border-input: #e2e8f0;
+$surface-page: #f4f5f6;
+$surface-card: #ffffff;
+$surface-soft: #fdecea;
+$surface-soft-line: #f1c4bf;
+$surface-toolbar: linear-gradient(90deg, #f7f7f8, #f1f1f3);
+$surface-icon-neutral: linear-gradient(135deg, #ececec, #e0e0e0);
+
+// ---- Typography ------------------------------------------------------------
+$font-family-base: 'Assistant', 'Segoe UI', Tahoma, Arial, sans-serif;
+
+// ---- Shape -----------------------------------------------------------------
+$radius-card: 16px;
+$radius-tile: 14px;
+$radius-input: 10px;
+$radius-pill: 50px;
+$shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+$focus-ring: 0 0 0 3px rgba(226, 35, 26, 0.10);
+
+// ---- Mixins ----------------------------------------------------------------
+
+/// White rounded card used by title bars, filter panels and result panes.
+@mixin card-surface {
+  background: $surface-card;
+  border-radius: $radius-card;
+  border: 1.5px solid $border-line;
+  box-shadow: $shadow-card;
+}
+
+/// Brand-coloured keyboard focus outline.
+@mixin focus-visible-outline {
+  &:focus-visible {
+    outline: 2px solid $brand-primary;
+    outline-offset: 2px;
+  }
+}
+
+/// Solid red pill button ("primary action").
+@mixin primary-pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  background: $brand-primary;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: $radius-pill;
+  box-shadow: 0 3px 10px rgba(226, 35, 26, 0.30);
+  transition: background 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    background: $brand-primary-dark;
+    box-shadow: 0 5px 14px rgba(226, 35, 26, 0.36);
+  }
+}
+
+/// Outlined white pill button ("secondary action").
+@mixin ghost-pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  background: #fff;
+  color: $text-body;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: $radius-pill;
+  border: 1.5px solid $border-input;
+
+  &:hover {
+    border-color: $surface-soft-line;
+    color: $brand-primary;
+    background: $surface-soft;
+  }
+}
+
+/// Small square icon button used in table rows and drawer headers.
+@mixin icon-button {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: $text-faint;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+
+  &:hover {
+    background: $surface-soft;
+    color: $brand-primary;
+    border-color: $surface-soft-line;
+  }
+}
+
+/// Native select styled like the portal inputs.
+@mixin portal-select {
+  width: 100%;
+  border: 1.5px solid $border-input;
+  border-radius: $radius-input;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  color: $text-body;
+  background: #fafafa;
+  cursor: pointer;
+}

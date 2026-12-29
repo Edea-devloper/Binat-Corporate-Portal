@@ -1,0 +1,228 @@
+.s3 {
+  background: #fff;
+  border-radius: 16px;
+  border: 1.5px solid var(--line, #e8e8e8);
+  padding: 20px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  direction: rtl;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  container-type: inline-size;
+}
+
+.s3Head {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 16px;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-content: flex-start;
+
+  i {
+    color: var(--violet, #e2231a);
+  }
+}
+
+.sysSlider {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sysRowWrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+
+  &.hasArrows {
+    padding: 0 46px;
+  }
+}
+
+.sysRow {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  width: 100%;
+  scrollbar-width: none;
+  padding: 5px 5px;
+  box-sizing: border-box;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.sysCard {
+  flex: 0 0 calc((100% - 5 * 12px) / 6);
+  border: 1.5px solid var(--line, #e8e8e8);
+  border-radius: 12px;
+  padding: 16px 8px 12px;
+  text-align: center;
+  text-decoration: none;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: box-shadow 0.15s, border-color 0.15s, transform 0.15s;
+  box-sizing: border-box;
+
+  @container (max-width: 900px) {
+    flex: 0 0 calc((100% - 4 * 12px) / 5);
+  }
+
+  @container (max-width: 720px) {
+    flex: 0 0 calc((100% - 3 * 12px) / 4);
+  }
+
+  @container (max-width: 520px) {
+    flex: 0 0 calc((100% - 2 * 12px) / 3);
+  }
+
+  @container (max-width: 360px) {
+    flex: 0 0 calc((100% - 12px) / 2);
+  }
+
+  &:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+    border-color: #f1c4bf;
+    transform: translateY(-2px);
+  }
+}
+
+.sysArrow {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid #e3e3e3;
+  color: #e2231a;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: background .15s, box-shadow .15s;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+
+  * {
+    cursor: pointer;
+  }
+
+  &:hover {
+    background: #fdecea;
+    box-shadow: 0 4px 14px rgba(226, 35, 26, 0.18);
+  }
+}
+
+.sysArrowRight {
+  right: -8px;
+}
+
+.sysArrowLeft {
+  left: -8px;
+}
+
+.sysLogoWrap {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sysLbl {
+  font-size: 12px;
+  color: #475569;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sysSub {
+  font-size: 10.5px;
+  color: #9ca3af;
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #64748b;
+  font-size: 14px;
+  padding: 20px 0;
+  text-align: center;
+  font-weight: 500;
+}
+
+@media (max-width: 767px) {
+  .sysCard {
+    flex: 0 0 calc((100% - 12px) / 2) !important;
+  }
+}
+
+@media (max-width: 425px) {
+
+  .sysSlider {
+    // Navigation buttons are positioned slightly outside the slider edge.
+    // Keep the row itself clipped, but allow those buttons to remain tappable.
+    overflow: visible;
+  }
+
+  .sysRow {
+    display: flex;
+    flex: 1;
+    gap: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 0;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .sysCard {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    scroll-snap-align: start;
+    margin: 0 !important;
+  }
+
+  .sysArrow {
+    display: flex !important;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .sysLbl {
+    font-size: 11px;
+  }
+
+  .sysSub {
+    font-size: 9.5px;
+  }
+}

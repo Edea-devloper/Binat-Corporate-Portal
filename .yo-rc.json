@@ -1,0 +1,22 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "useGulp": false,
+    "plusBeta": false,
+    "isCreatingSolution": false,
+    "nodeVersion": "22.14.0",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.12.0"
+    },
+    "version": "1.23.2",
+    "libraryName": "corporate-portal",
+    "libraryId": "9cb2927e-1df5-49d9-b835-fe3e1ae5d0fb",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "corporate-portal",
+    "solutionShortDescription": "corporate-portal description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

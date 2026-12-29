@@ -1,0 +1,82 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "employee-birthdays-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/employeeBirthdays/EmployeeBirthdaysWebPart.js",
+          "manifest": "./src/webparts/employeeBirthdays/EmployeeBirthdaysWebPart.manifest.json"
+        }
+      ]
+    },
+    "binat-corporate-navigations-application-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/binatCorporateNavigations/BinatCorporateNavigationsApplicationCustomizer.js",
+          "manifest": "./src/extensions/binatCorporateNavigations/BinatCorporateNavigationsApplicationCustomizer.manifest.json"
+        }
+      ]
+    },
+    "corporate-messages-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/corporateMessages/CorporateMessagesWebPart.js",
+          "manifest": "./src/webparts/corporateMessages/CorporateMessagesWebPart.manifest.json"
+        }
+      ]
+    },
+    "upcoming-events-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/upcomingEvents/UpcomingEventsWebPart.js",
+          "manifest": "./src/webparts/upcomingEvents/UpcomingEventsWebPart.manifest.json"
+        }
+      ]
+    },
+    "quick-links-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/quickLinks/QuickLinksWebPart.js",
+          "manifest": "./src/webparts/quickLinks/QuickLinksWebPart.manifest.json"
+        }
+      ]
+    },
+    "photo-gallery-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/photoGallery/PhotoGalleryWebPart.js",
+          "manifest": "./src/webparts/photoGallery/PhotoGalleryWebPart.manifest.json"
+        }
+      ]
+    },
+    "phonebook-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/phonebook/PhonebookWebPart.js",
+          "manifest": "./src/webparts/phonebook/PhonebookWebPart.manifest.json"
+        }
+      ]
+    },
+    "procedure-documents-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/procedureDocuments/ProcedureDocumentsWebPart.js",
+          "manifest": "./src/webparts/procedureDocuments/ProcedureDocumentsWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "EmployeeBirthdaysWebPartStrings": "lib/webparts/employeeBirthdays/loc/{locale}.js",
+    "PropertyControlStrings": "node_modules/@pnp/spfx-property-controls/lib/loc/{locale}.js",
+    "BinatCorporateNavigationsApplicationCustomizerStrings": "lib/extensions/binatCorporateNavigations/loc/{locale}.js",
+    "CorporateMessagesWebPartStrings": "lib/webparts/corporateMessages/loc/{locale}.js",
+    "UpcomingEventsWebPartStrings": "lib/webparts/upcomingEvents/loc/{locale}.js",
+    "QuickLinksWebPartStrings": "lib/webparts/quickLinks/loc/{locale}.js",
+    "PhotoGalleryWebPartStrings": "lib/webparts/photoGallery/loc/{locale}.js",
+    "PhonebookWebPartStrings": "lib/webparts/phonebook/loc/{locale}.js",
+    "ProcedureDocumentsWebPartStrings": "lib/webparts/procedureDocuments/loc/{locale}.js"
+  }
+}
